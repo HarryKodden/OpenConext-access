@@ -24,7 +24,9 @@ services:
     restart: unless-stopped
 
   minio:
-    image: elestio/minio
+    # elestio/minio arm64 tags ship an amd64 binary (Exec format error on aarch64).
+    image: cleanstart/minio
+    user: "0"
     volumes:
       - minio_data:/data
     ports:
@@ -34,11 +36,13 @@ services:
       MINIO_ROOT_USER: minioadmin
       MINIO_ROOT_PASSWORD: minioadmin
     command: "server /data --console-address :9001"
+    # Distroless image has no curl; --version only proves the process can start.
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      test: ["CMD", "/usr/bin/minio", "--version"]
       interval: 5s
       timeout: 5s
       retries: 10
+      start_period: 5s
     restart: unless-stopped
 
   mailpit:

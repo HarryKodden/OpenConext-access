@@ -65,24 +65,30 @@ public class Demo {
         dummyIdp.setStatus(OrganizationStatus.APPROVED);
         organizationRepository.save(dummyIdp);
 
-        // Users for Dummy IdP
+        // Users for Dummy IdP (names chosen so the responsibility hierarchy reads clearly)
         User adminExample = new User(true, "admin@example.com", "urn:collab:person:example.com:admin",
-                "example.com", "Admin", "Mock", "admin@example.com", "http://mock-idp");
+                "example.com", "Ada", "Admin", "ada.admin@example.com", "http://mock-idp");
+        User adminExample2 = new User(false, "admin2@example.com", "urn:collab:person:example.com:admin2",
+                "example.com", "Bea", "Boss", "bea.boss@example.com", "http://mock-idp");
         User memberExample = new User(false, "member@example.com", "urn:collab:person:example.com:member",
-                "example.com", "Member", "Mock", "member@example.com", "http://mock-idp");
+                "example.com", "Chris", "Member", "chris.member@example.com", "http://mock-idp");
         User guestExample = new User(false, "guest@example.com", "urn:collab:person:example.com:guest",
-                "example.com", "Guest", "Mock", "guest@example.com", "http://mock-idp");
-        userRepository.saveAll(List.of(adminExample, memberExample, guestExample));
+                "example.com", "Gina", "Guest", "gina.guest@example.com", "http://mock-idp");
+        User pendingJoin = new User(false, "pending@example.com", "urn:collab:person:example.com:pending",
+                "example.com", "Pat", "Pending", "pat.pending@example.com", "http://mock-idp");
+        userRepository.saveAll(List.of(adminExample, adminExample2, memberExample, guestExample, pendingJoin));
 
         // Memberships for Dummy IdP
         OrganizationMembership adminExampleMembership =
                 new OrganizationMembership(adminExample, dummyIdp, Authority.ADMIN);
+        OrganizationMembership adminExample2Membership =
+                new OrganizationMembership(adminExample2, dummyIdp, Authority.ADMIN);
         OrganizationMembership memberExampleMembership =
                 new OrganizationMembership(memberExample, dummyIdp, Authority.MEMBER);
         OrganizationMembership guestExampleMembership =
                 new OrganizationMembership(guestExample, dummyIdp, Authority.GUEST);
         organizationMembershipRepository.saveAll(
-                List.of(adminExampleMembership, memberExampleMembership, guestExampleMembership));
+                List.of(adminExampleMembership, adminExample2Membership, memberExampleMembership, guestExampleMembership));
 
         // Application: Prod App (with connections)
         Application prodApp = new Application("Prod App", dummyIdp, "Demo", Map.of());
@@ -119,6 +125,10 @@ public class Demo {
         // Application: Mock App (no connections)
         Application mockApp = new Application("Mock App", dummyIdp, "Demo", Map.of());
         applicationRepository.save(mockApp);
+
+        // Open task for Dummy IdP admins (join request → open-tasks badge on ADMIN row)
+        joinRequestRepository.save(
+                new JoinRequest(pendingJoin, dummyIdp, "Please add me to Dummy IdP", Language.en));
 
         // -------------------------------------------------------------------------
         // Organization 2: Commerz (no manageIdentifier)

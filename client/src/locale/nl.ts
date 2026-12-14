@@ -1245,7 +1245,7 @@ const nl: AppTranslation = {
                 MEMBER: "Lid",
                 MEMBERRights: "Leden horen bij de organisatie. Zij kunnen hun eigen applicaties beheren en applicatiegebruikers uitnodigen.",
                 GUEST: "Gast",
-                GUESTRights: "Gasten horen niet bij de organisatie, maar helpen bij het beheer van specifieke applicaties (tussen haakjes).",
+                GUESTRights: "Gasten horen niet bij de organisatie, maar helpen bij het beheer van specifieke applicaties (onder hun naam).",
             },
         },
         mfa: {

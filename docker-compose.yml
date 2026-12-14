@@ -13,7 +13,9 @@ services:
       - 3306:3306
     restart: unless-stopped
   minio:
-    image: elestio/minio
+    # elestio/minio arm64 tags ship an amd64 binary (Exec format error on aarch64).
+    image: cleanstart/minio
+    user: "0"
     volumes:
       - minio_data:/data
     ports:

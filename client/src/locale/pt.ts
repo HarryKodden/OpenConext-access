@@ -1245,7 +1245,7 @@ const pt: AppTranslation = {
                 MEMBER: "Membro",
                 MEMBERRights: "Os membros pertencem à organização. Podem gerir as suas próprias aplicações e convidar utilizadores de aplicações.",
                 GUEST: "Convidado",
-                GUESTRights: "Os convidados não pertencem à organização, mas ajudam a gerir aplicações específicas (indicadas entre parênteses).",
+                GUESTRights: "Os convidados não pertencem à organização, mas ajudam a gerir aplicações específicas (listadas sob o seu nome).",
             },
         },
         mfa: {

@@ -1,5 +1,9 @@
 @use "../styles/vars" as *;
 
+$step: 20px;
+$line: var(--border, #d4d4d4);
+$dot: 9px;
+
 .responsibility-hierarchy {
     display: flex;
     flex-direction: column;
@@ -22,78 +26,187 @@
         }
     }
 
-    .role-list {
+    .role-tree,
+    .people,
+    .apps {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .role-tree {
         background-color: var(--card, white);
         border: 1px solid rgba(10, 10, 10, 0.1);
         border-radius: 14px;
         overflow: hidden;
     }
 
-    .role-block {
+    // Sibling role bands: each step indents and sits on a shared left spine
+    .role-band {
+        --depth: 0;
+        position: relative;
+        padding: $gap-md 20px;
+        padding-left: calc(20px + #{$dot} + (var(--depth) * #{$step}));
+        border-bottom: 1px solid var(--muted, #eaebf0);
+
+        &.is-last {
+            border-bottom: none;
+        }
+
+        // Vertical spine through all role bands
+        &::before {
+            content: "";
+            position: absolute;
+            left: calc(20px + #{$dot} / 2 - 0.5px);
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: $line;
+        }
+
+        &.depth-0::before {
+            top: calc(#{$gap-md} + #{$dot} / 2 + 2px);
+        }
+
+        &.is-last::before {
+            bottom: auto;
+            height: calc(#{$gap-md} + #{$dot} / 2 + 2px);
+        }
+
+        // Horizontal stub from spine to this role's dot
+        &::after {
+            content: "";
+            position: absolute;
+            left: calc(20px + #{$dot} / 2 - 0.5px);
+            top: calc(#{$gap-md} + #{$dot} / 2 + 2px);
+            width: calc((var(--depth) * #{$step}) + #{$dot} / 2 + 2px);
+            height: 1px;
+            background: $line;
+        }
+    }
+
+    .role-heading {
+        display: flex;
+        align-items: center;
+        gap: $gap-xs;
+        flex-wrap: wrap;
+
+        .tree-dot {
+            position: absolute;
+            left: calc(20px + (var(--depth) * #{$step}));
+            top: calc(#{$gap-md} + 2px);
+            width: $dot;
+            height: $dot;
+            border-radius: 50%;
+            background: var(--foreground, #0a0a0a);
+            border: 2px solid var(--card, white);
+            box-shadow: 0 0 0 1px $line;
+            z-index: 1;
+        }
+
+        .role-title {
+            font-weight: 600;
+        }
+
+        .spacer {
+            flex: 1;
+        }
+    }
+
+    .role-description,
+    .zero-state {
+        margin: 8px 0 0;
+        color: #525252;
+    }
+
+    .zero-state {
+        color: var(--muted-foreground);
+    }
+
+    .role-leaves {
+        margin-top: 10px;
+        // Align people-spine under this role's tree-dot center
+        margin-left: calc(#{$dot} / -2);
+        padding-left: $step;
+        border-left: 1px solid $line;
+    }
+
+    .person,
+    .open-tasks-actions.person {
+        position: relative;
+        padding: 6px 0 6px 14px;
         display: flex;
         flex-direction: column;
-        gap: 8px;
-        padding: $gap-md 20px;
+        gap: 2px;
+        min-width: 0;
 
-        &:not(:last-child) {
-            border-bottom: 1px solid $background;
+        &::before {
+            content: "";
+            position: absolute;
+            left: -1px;
+            top: 13px;
+            width: 15px;
+            height: 1px;
+            background: $line;
         }
 
-        .role-heading {
-            display: flex;
-            align-items: center;
-            gap: $gap-xs;
-            flex-wrap: wrap;
-
-            .role-title {
-                font-weight: 600;
-            }
-
-            .spacer {
-                flex: 1;
-            }
+        &.is-last::after {
+            content: "";
+            position: absolute;
+            left: -1px;
+            top: 13px;
+            bottom: 0;
+            width: 1px;
+            background: var(--card, white);
         }
 
-        .role-description {
-            margin: 0;
+        .name {
+            font-weight: 500;
+        }
+
+        .email {
             color: #525252;
+            font-size: var(--text-sm-font-size, 0.875rem);
         }
+    }
 
-        .zero-state {
-            margin: 0;
-            color: var(--muted-foreground);
-        }
+    .open-tasks-actions.person {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+    }
 
-        .people {
-            list-style: none;
-            margin: 0;
-            padding: 0;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
+    .apps {
+        margin: 4px 0 0 6px;
+        padding-left: 12px;
+        border-left: 1px solid $line;
 
-            li {
-                display: flex;
-                flex-direction: column;
-                gap: 2px;
-                min-width: 0;
+        li {
+            position: relative;
+            padding: 3px 0 3px 12px;
+            color: #525252;
+            font-size: var(--text-sm-font-size, 0.875rem);
 
-                .name {
-                    font-weight: 500;
-                }
-
-                .email {
-                    color: #525252;
-                    font-size: var(--text-sm-font-size, 0.875rem);
-                }
+            &::before {
+                content: "";
+                position: absolute;
+                left: -1px;
+                top: 10px;
+                width: 13px;
+                height: 1px;
+                background: $line;
             }
-        }
 
-        .open-tasks-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-top: 4px;
+            &.is-last::after {
+                content: "";
+                position: absolute;
+                left: -1px;
+                top: 10px;
+                bottom: 0;
+                width: 1px;
+                background: var(--card, white);
+            }
         }
     }
 }

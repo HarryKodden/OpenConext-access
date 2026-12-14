@@ -67,9 +67,6 @@ const ResponsibilityHierarchy = ({organizationId}) => {
                     setTasksLoaded(true);
                 }
             });
-        return () => {
-            cancelled = true;
-        };
     }, [organizationId, isAdmin]);
 
     const byRole = useMemo(() => groupMembershipsByResponsibility(memberships), [memberships]);
@@ -79,26 +76,25 @@ const ResponsibilityHierarchy = ({organizationId}) => {
         return <div className="responsibility-hierarchy loading"><Spinner className="size-6"/></div>;
     }
 
-    const personLabel = person => {
-        if (isEmpty(person.applicationNames)) {
-            return person.name;
-        }
-        return `${person.name} (${person.applicationNames.join(", ")})`;
-    };
-
     return (
         <section className="responsibility-hierarchy">
             <div className="responsibility-header">
                 <h3 className="text-[length:var(--text-xl-font-size)]">{I18n.t("myOrganization.responsibilities.title")}</h3>
                 <p>{I18n.t("myOrganization.responsibilities.info")}</p>
             </div>
-            <div className="role-list">
-                {responsibilityRoles.map(role => {
+            <ol className="role-tree">
+                {responsibilityRoles.map((role, depth) => {
                     const people = byRole[role] || [];
                     const showTasks = role === authorities.ADMIN && isAdmin && tasksLoaded && taskSummary.total > 0;
+                    const isLastRole = depth === responsibilityRoles.length - 1;
                     return (
-                        <div className="role-block" key={role}>
+                        <li
+                            className={`role-band depth-${depth}${isLastRole ? " is-last" : ""}`}
+                            key={role}
+                            style={{"--depth": depth}}
+                        >
                             <div className="role-heading">
+                                <span className="tree-dot" aria-hidden="true"/>
                                 <span className="role-title">{I18n.t(`myOrganization.responsibilities.roles.${role}`)}</span>
                                 <Badge variant="outline">{people.length}</Badge>
                                 {showTasks &&
@@ -115,39 +111,60 @@ const ResponsibilityHierarchy = ({organizationId}) => {
                                     }/>}
                             </div>
                             <p className="role-description">{I18n.t(`myOrganization.responsibilities.roles.${role}Rights`)}</p>
-                            {isEmpty(people) ?
+                            {isEmpty(people) && !showTasks ?
                                 <p className="zero-state">{I18n.t("myOrganization.responsibilities.noPeople")}</p> :
-                                <ul className="people">
-                                    {people.map(person =>
-                                        <li key={person.id || person.userId}>
-                                            <span className="name">{personLabel(person)}</span>
-                                            {!isEmpty(person.email) &&
-                                                <span className="email">{person.email}</span>}
-                                        </li>)}
-                                </ul>}
-                            {showTasks &&
-                                <div className="open-tasks-actions">
-                                    {taskSummary.JOIN_REQUEST > 0 &&
-                                        <Button variant="outline" size="sm" nativeButton={false} render={
-                                            <Link to={`/users/${organizationId}/joins`}>
-                                                {I18n.t("myOrganization.responsibilities.reviewJoinRequests",
-                                                    {count: taskSummary.JOIN_REQUEST})}
-                                                <ArrowRightIcon/>
-                                            </Link>
-                                        }/>}
-                                    {taskSummary.CHANGE_REQUEST > 0 &&
-                                        <Button variant="outline" size="sm" nativeButton={false} render={
-                                            <Link to="/home">
-                                                {I18n.t("myOrganization.responsibilities.reviewChangeRequests",
-                                                    {count: taskSummary.CHANGE_REQUEST})}
-                                                <ArrowRightIcon/>
-                                            </Link>
-                                        }/>}
+                                <div className="role-leaves">
+                                    {isEmpty(people) ?
+                                        <p className="zero-state">{I18n.t("myOrganization.responsibilities.noPeople")}</p> :
+                                        <ul className="people">
+                                            {people.map((person, personIndex) => {
+                                                const isLastPerson = personIndex === people.length - 1 && !showTasks;
+                                                return (
+                                                    <li
+                                                        className={`person${isLastPerson ? " is-last" : ""}`}
+                                                        key={person.id || person.userId}
+                                                    >
+                                                        <span className="name">{person.name}</span>
+                                                        {!isEmpty(person.email) &&
+                                                            <span className="email">{person.email}</span>}
+                                                        {!isEmpty(person.applicationNames) &&
+                                                            <ul className="apps">
+                                                                {person.applicationNames.map((appName, appIndex) =>
+                                                                    <li
+                                                                        className={appIndex === person.applicationNames.length - 1 ? "is-last" : ""}
+                                                                        key={appName}
+                                                                    >
+                                                                        {appName}
+                                                                    </li>)}
+                                                            </ul>}
+                                                    </li>
+                                                );
+                                            })}
+                                        </ul>}
+                                    {showTasks &&
+                                        <div className="open-tasks-actions person is-last">
+                                            {taskSummary.JOIN_REQUEST > 0 &&
+                                                <Button variant="outline" size="sm" nativeButton={false} render={
+                                                    <Link to={`/users/${organizationId}/joins`}>
+                                                        {I18n.t("myOrganization.responsibilities.reviewJoinRequests",
+                                                            {count: taskSummary.JOIN_REQUEST})}
+                                                        <ArrowRightIcon/>
+                                                    </Link>
+                                                }/>}
+                                            {taskSummary.CHANGE_REQUEST > 0 &&
+                                                <Button variant="outline" size="sm" nativeButton={false} render={
+                                                    <Link to="/home">
+                                                        {I18n.t("myOrganization.responsibilities.reviewChangeRequests",
+                                                            {count: taskSummary.CHANGE_REQUEST})}
+                                                        <ArrowRightIcon/>
+                                                    </Link>
+                                                }/>}
+                                        </div>}
                                 </div>}
-                        </div>
+                        </li>
                     );
                 })}
-            </div>
+            </ol>
         </section>
     );
 };
