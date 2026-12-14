@@ -50,7 +50,7 @@ const en: AppTranslation = {
         },
         tabs: {
             home: "Home",
-            about: "About {{productName}}",
+            about: "About",
             institutions: "Institutions",
             applications: "Applications",
             stats: "Statistics",
@@ -1130,7 +1130,7 @@ const en: AppTranslation = {
     external: {
         invite: {
             title: "Roles",
-            description: "You currently manage roles in SURFconext Invite. In the future this will move to {{productName}}.",
+            description: "Roles are currently managed in SURFconext Invite. In the future this will move to {{productName}}.",
             link: "Open SURFconext Invite",
         },
         sram: {
@@ -1168,7 +1168,7 @@ const en: AppTranslation = {
         requiredOne: "At least one {{name}} is required",
         error: "An unexpected error occurred",
         idpConfigException: "Identity provider error",
-        idpConfigExceptionIfo: "Your institution is not configured correctly in our backend system. When you click Proceed, you will be signed out.<br/><br/>Please contact us at <a class='actionable' href='mailto:support@surf.nl?subject=Access Error {{reference}}'>support@surf.nl</a> to resolve this problem.<br/><br/>The reference number for this error is {{reference}}.",
+        idpConfigExceptionIfo: "Your institution is not configured correctly in our backend system. When you click Proceed, you will be signed out.<br/><br/>Please contact us at <a class='actionable' href='mailto:support@surfaccess.nl?subject=Access Error {{reference}}'>support@surfaccess.nl</a> to resolve this problem.<br/><br/>The reference number for this error is {{reference}}.",
         backToConnections: "Back to connections",
         backToOverview: "Back to overview",
         agreeToOverview: "Agree - To overview",
@@ -1187,7 +1187,7 @@ const en: AppTranslation = {
         info: "Are you satisfied with {{productName}}? Or do you have a suggestion? Let us know what you think.",
         disclaimer: "We will use this information to fix problems, improve our products and help you. We may follow up with you regarding your feedback. For more information, please review our <a class='actionable' target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://edu.nl/fcgbd\">Privacy statement</a>.",
         help: "Need help?",
-        helpInfo: "For questions or issues, please reach out to us at <a class='actionable' href='mailto:support@surf.nl'>support@surf.nl</a>.",
+        helpInfo: "For questions or issues, please reach out to us at <a class='actionable' href='mailto:support@surfaccess.nl'>support@surfaccess.nl</a>.",
         send: "Send feedback",
         flash: "Your feedback has been sent. Thanks!",
         widgetLabel: "Feedback",
@@ -1487,7 +1487,7 @@ const en: AppTranslation = {
         submitNew: "Save and activate",
         submitExisting: "Update",
         attributeValueErrors: "The following value(s) are invalid for {{name}}: {{values}}",
-        roleValuesUnavailable: "You cannot edit this rule because one or more values are no longer available as roles in SURFconext Invite. Contact <a class='actionable' href='mailto:support@surf.nl'>support@surf.nl</a> to resolve this.",
+        roleValuesUnavailable: "You cannot edit this rule because one or more values are no longer available as roles in SURFconext Invite. Contact <a class='actionable' href='mailto:support@surfaccess.nl'>support@surfaccess.nl</a> to resolve this.",
         forceLoa: "Force LoA when",
         doNotForceLoa: "Do not force LoA when",
         requireLoa: "Require {{level}}",
@@ -1496,6 +1496,7 @@ const en: AppTranslation = {
         when: "when",
         loaRequired: "A level of assurance is required",
         andIPAddress: "and IP address",
+        ipAddressLabel: "IP address",
         ipAddress: "{{type}} address",
         prefix: "with prefix",
         networkAddress: "network",
@@ -1608,7 +1609,7 @@ const en: AppTranslation = {
         searchPlaceholder: "Search for rules",
         newPolicy: "Add new rule",
         policyTypesPlaceholder: "Access rules and MFA rules",
-        defaultDenyDescription: "You have successfully signed in, but you do not have access to this service.",
+        defaultDenyDescription: "You have successfully signed in, but you do not have access to this application.",
         policyChoices: {
             title: "Choose which type of rule you want to create",
             typeLabel: "Type",
@@ -1630,7 +1631,7 @@ const en: AppTranslation = {
         policiesFoundForServiceProvider: "{{nbr}} rules found for {{names}}",
         policiesFoundSingle: "{{nbr}} rule found",
         policiesFoundSingleForServiceProvider: "{{nbr}} rule found for {{names}}",
-        attributesRequired: "At least one attribute with one or more valid values is required",
+        attributesOrIpRangeRequired: "At least one attribute with one or more valid values, or an IP range, is required",
         form: {
             allow: "Allow access when",
             deny: "Deny access when",
