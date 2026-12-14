@@ -24,28 +24,27 @@ export JAVA_HOME=/Library/Java/JavaVirtualMachines/openjdk-21.jdk/Contents/Home/
 
 ### [Building and running](#building-and-running)
 
-### Database and Mailpit
+### Database, MinIO and Mailpit
 
-The `docker-compose.yaml` file in this project is meant for local development and contains a MariaDB and Mailpit instance
-
-You can run `docker run -p 9000:9000 -p 9001:9001 minio/minio server /data --console-address ":9001"` for a local minio. Note that there is no compatible minio version for the
-latest mac chip.
+The `docker-compose.yml` file starts MariaDB, MinIO and Mailpit for local development:
 
 ```shell
 docker compose up -d
 ```
 
-Then create the MySQL database:
+MariaDB is created automatically (`access` / `secret`). Mailpit UI: http://localhost:8025 (auth `user` / `password`). MinIO API: http://localhost:9000, console: http://localhost:9001 (`minioadmin` / `minioadmin`).
 
-```sql
-DROP DATABASE IF EXISTS access;
-CREATE DATABASE access CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-CREATE USER 'access'@'%' IDENTIFIED BY 'secret';
-GRANT ALL privileges ON `access`.* TO 'access'@'%';
-FLUSH PRIVILEGES;
+### Full UI stack in Docker (no host Java/Node)
+
+For validating UI and features without SURFconext OIDC or Manage:
+
+```shell
+docker compose --profile ui up --build
 ```
 
-Note: in case of an error about COLLATE, omit `COLLATE utf8mb4_unicode_ci` from script above
+Open http://localhost:3002. Spring profiles `dev,docker` auto-authenticate you as superuser (`urn:collab:person:example.com:admin`), use LocalManage (static JSON), and disable Invite/remote stats. Optional demo data: `POST /api/v1/system/seed/demo` while logged in. Mailpit: http://localhost:8025.
+
+Default `docker compose up -d` still only starts infra so host `mvn` / `yarn` workflows keep working.
 
 ### App Customization
 

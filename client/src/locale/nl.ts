@@ -1231,6 +1231,23 @@ const nl: AppTranslation = {
         systemSectionTitle: "Systeem",
         contractSectionTitle: "Gegevens overeenkomst",
         noAgreement: "Nog geen overeenkomst",
+        responsibilities: {
+            title: "Rollen en verantwoordelijkheden",
+            info: "Wie mag wat beslissen in deze organisatie. Gebruik dit overzicht om de juiste persoon te vinden.",
+            noPeople: "Nog niemand heeft deze rol.",
+            openTasksCount: "{{count}} open",
+            manageTeam: "Team beheren",
+            reviewJoinRequests: "Lidmaatschapsverzoeken beoordelen ({{count}})",
+            reviewChangeRequests: "Wijzigingsverzoeken beoordelen ({{count}})",
+            roles: {
+                ADMIN: "Organisatiebeheerder",
+                ADMINRights: "Beheerders kunnen alle functies bedienen en leden en gasten beheren. Open lidmaatschaps- en wijzigingsverzoeken wachten op deze rol.",
+                MEMBER: "Lid",
+                MEMBERRights: "Leden horen bij de organisatie. Zij kunnen hun eigen applicaties beheren en applicatiegebruikers uitnodigen.",
+                GUEST: "Gast",
+                GUESTRights: "Gasten horen niet bij de organisatie, maar helpen bij het beheer van specifieke applicaties (tussen haakjes).",
+            },
+        },
         mfa: {
             baseLevelLabel: "Basisinlogmethode door je identiteitsprovider",
             baseLevelInfo: "Welke inlogmethode staat ingesteld bij je identity provider (bijvoorbeeld Microsoft Entra)?",

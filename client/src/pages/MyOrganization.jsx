@@ -50,6 +50,7 @@ import ConfirmationDialog from "../components/ConfirmationDialog.jsx";
 import ErrorIndicator from "../components/ErrorIndicator.jsx";
 import {useShallow} from "zustand/react/shallow";
 import {TabHeader} from "../components/TabHeader.jsx";
+import ResponsibilityHierarchy from "../organization/ResponsibilityHierarchy.jsx";
 
 const sections = {
     contactPersons: "contactPersons",
@@ -526,6 +527,10 @@ const MyOrganization = ({refreshUser}) => {
 
     const renderExternalOrganizationSettings = () => (
         <div className="external-organization-settings">
+            {externalActiveTab() === sections.general &&
+                <div className="single-page-container">
+                    <ResponsibilityHierarchy organizationId={organizationId}/>
+                </div>}
             {externalActiveTab() === sections.agreement ? renderAgreementTab() : renderGeneralTab()}
         </div>
     );
@@ -618,6 +623,7 @@ const MyOrganization = ({refreshUser}) => {
                 {externalOrganization ? renderExternalOrganizationSettings() : (
                     <>
                         <div className="single-page-container">
+                            <ResponsibilityHierarchy organizationId={organizationId}/>
                             {renderInternalGeneralSection()}
                         </div>
                         {adminUser &&

@@ -1,0 +1,24 @@
+# Multi-stage image for local UI testing via docker compose (not used by CI deploy).
+FROM maven:3.9-eclipse-temurin-21 AS build
+WORKDIR /src
+
+COPY pom.xml ./
+COPY server/pom.xml server/
+COPY client/pom.xml client/
+COPY server server/
+
+# Jar-only build (skip client module packaging)
+RUN mvn -pl server -am package -DskipTests -Dmaven.gitcommitid.skip=true -B
+
+FROM eclipse-temurin:21-jre-jammy
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends curl \
+    && rm -rf /var/lib/apt/lists/*
+WORKDIR /app
+COPY --from=build /src/server/target/*.jar app.jar
+
+EXPOSE 8080
+HEALTHCHECK --interval=10s --timeout=10s --start-period=90s --retries=9 \
+  CMD ["curl", "-fsS", "http://localhost:8080/internal/health"]
+
+ENTRYPOINT ["java", "-jar", "/app/app.jar"]

@@ -11,7 +11,8 @@ whose Connections are synced to **Manage**, SURFconext's metadata registry (sour
 ## Commands
 
 MariaDB (localhost:3306, db/user `access`, password `secret`) and MinIO (localhost:9000) are always running locally.
-**Never use `docker compose`** to run the app or tests.
+**Never use `docker compose`** to run the app or tests in agent workflows — prefer host `mvn` / `yarn`.
+For human UI-only validation, `docker compose --profile ui up --build` is supported (see README).
 
 ```bash
 cd server && mvn spring-boot:run           # port 8886

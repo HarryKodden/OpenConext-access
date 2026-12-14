@@ -1,0 +1,86 @@
+# Infra (default):  docker compose up -d
+# Full UI stack:    docker compose --profile ui up --build
+#
+# UI profile uses Spring profiles `dev,docker`: auto-login as superuser, LocalManage,
+# Invite/stats disabled. Open http://localhost:3002 — no SURFconext OIDC required.
+services:
+  mariadb:
+    image: mariadb:13
+    environment:
+      MARIADB_ROOT_PASSWORD: secret
+      MARIADB_DATABASE: access
+      MARIADB_USER: access
+      MARIADB_PASSWORD: secret
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - mariadb_data:/var/lib/mysql
+    ports:
+      - 3306:3306
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  minio:
+    image: elestio/minio
+    volumes:
+      - minio_data:/data
+    ports:
+      - 9000:9000
+      - 9001:9001
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    command: "server /data --console-address :9001"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  mailpit:
+    image: axllent/mailpit:v1.27
+    ports:
+      - 8025:8025
+      - 1025:1025
+    environment:
+      MP_UI_AUTH: "user:password"
+      MP_MAX_MESSAGES: 5000
+    restart: unless-stopped
+
+  accessserver:
+    profiles: ["ui"]
+    build:
+      context: .
+      dockerfile: server/docker/Dockerfile.local
+    depends_on:
+      mariadb:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+      mailpit:
+        condition: service_started
+    environment:
+      SPRING_PROFILES_ACTIVE: dev,docker
+    ports:
+      - 8886:8080
+    restart: unless-stopped
+
+  accessclient:
+    profiles: ["ui"]
+    build:
+      context: ./client
+      dockerfile: docker/Dockerfile.local
+    depends_on:
+      accessserver:
+        condition: service_healthy
+    ports:
+      - 3002:80
+    restart: unless-stopped
+
+volumes:
+  mariadb_data:
+  minio_data:

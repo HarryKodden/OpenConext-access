@@ -1231,6 +1231,23 @@ const en: AppTranslation = {
         systemSectionTitle: "System",
         contractSectionTitle: "Agreement details",
         noAgreement: "No agreement yet",
+        responsibilities: {
+            title: "Roles and responsibilities",
+            info: "Who can decide what in this organisation. Use this overview to find the right person.",
+            noPeople: "No one has this role yet.",
+            openTasksCount: "{{count}} open",
+            manageTeam: "Manage team",
+            reviewJoinRequests: "Review join requests ({{count}})",
+            reviewChangeRequests: "Review change requests ({{count}})",
+            roles: {
+                ADMIN: "Organisation admin",
+                ADMINRights: "Admins can control all features and manage members and guests. Open join requests and change requests wait on this role.",
+                MEMBER: "Member",
+                MEMBERRights: "Members belong to the organisation. They can manage their own applications and invite application users.",
+                GUEST: "Guest",
+                GUESTRights: "Guests do not belong to the organisation but help manage specific applications (shown in brackets).",
+            },
+        },
         mfa: {
             baseLevelLabel: "Base login method by your identity provider",
             baseLevelInfo: "Which login method is configured at your identity provider (e.g. Microsoft Entra)?",

@@ -1231,6 +1231,23 @@ const pt: AppTranslation = {
         systemSectionTitle: "Sistema",
         contractSectionTitle: "Detalhes do contrato",
         noAgreement: "Ainda sem acordo",
+        responsibilities: {
+            title: "Funções e responsabilidades",
+            info: "Quem pode decidir o quê nesta organização. Use esta visão geral para encontrar a pessoa certa.",
+            noPeople: "Ainda ninguém tem esta função.",
+            openTasksCount: "{{count}} em aberto",
+            manageTeam: "Gerir equipa",
+            reviewJoinRequests: "Rever pedidos de adesão ({{count}})",
+            reviewChangeRequests: "Rever pedidos de alteração ({{count}})",
+            roles: {
+                ADMIN: "Administrador da organização",
+                ADMINRights: "Os administradores controlam todas as funcionalidades e gerem membros e convidados. Pedidos de adesão e de alteração em aberto aguardam esta função.",
+                MEMBER: "Membro",
+                MEMBERRights: "Os membros pertencem à organização. Podem gerir as suas próprias aplicações e convidar utilizadores de aplicações.",
+                GUEST: "Convidado",
+                GUESTRights: "Os convidados não pertencem à organização, mas ajudam a gerir aplicações específicas (indicadas entre parênteses).",
+            },
+        },
         mfa: {
             baseLevelLabel: "Método de início de sessão base",
             baseLevelInfo: "A norma que é imposta a todos os utilizadores do seu IdP.",
